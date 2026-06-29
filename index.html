@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfiKG | Жумуш жана Кесиптер Порталы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">ProfiKG<span>.</span></div>
+        <nav id="navMenu">
+            <button class="nav-link active" onclick="showTab('news', this)" data-ky="Жаңылыктар" data-ru="Новости">Жаңылыктар</button>
+            <button class="nav-link" onclick="showTab('professions', this)" data-ky="Кесиптер" data-ru="Профессии">Кесиптер</button>
+            <button class="nav-link" onclick="showTab('tempJobs', this)" data-ky="Жумуш орундары" data-ru="Вакансии">Жумуш орундары</button>
+            <button class="nav-link" onclick="showTab('addJob', this)" data-ky="Жарыя кошуу" data-ru="Подать объявление">Жарыя кошуу</button>
+            <button class="nav-link" onclick="showTab('auth', this)" id="authBtn" data-ky="Кирүү" data-ru="Вход">Кирүү</button>
+        </nav>
+        <div class="controls">
+            <button class="control-btn" onclick="toggleTheme()" id="themeBtn" title="Теманы өзгөртүү">🌙</button>
+            <button class="control-btn" onclick="toggleLang()" id="langBtn">RU</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="news" class="section active">
+            <h2 data-ky="Дүйнөлүк жана мекендик жаңылыктар" data-ru="Мировые и отечественные новости">Дүйнөлүк жана мекендик жаңылыктар</h2>
+            <div class="grid" id="newsGrid">
+                <div class="card reveal">
+                    <div class="card-icon">🚀</div>
+                    <h3 data-ky="IT тармагындагы өсүш" data-ru="Рост в IT-сфере">IT тармагындагы өсүш</h3>
+                    <p data-ky="Жасалма интеллекттин өнүгүшү менен дүйнө жүзүндө технологиялык адистерге, өзгөчө веб-иштеп чыгуучуларга суроо-талап 40% өстү." data-ru="С развитием искусственного интеллекта мировой спрос на IT-специалистов, особенно веб-разработчиков, вырос на 40%.">Жасалма интеллекттин өнүгүшү менен дүйнө жүзүндө технологиялык адистерге, өзгөчө веб-иштеп чыгуучуларга суроо-талап 40% өстү.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon">🏠</div>
+                    <h3 data-ky="Аралыктан иштөө тренди" data-ru="Тренд на удаленную работу">Аралыктан иштөө тренди</h3>
+                    <p data-ky="Дүйнөлүк компаниялардын 60% кызматкерлерине үйдөн иштөө мүмкүнчүлүгүн берип жатат. Бул аймактардагы жаштар үчүн чоң мүмкүнчүлүк." data-ru="60% мировых компаний предоставляют сотрудникам возможность работать из дома. Это отличный шанс для молодежи в регионах.">Дүйнөлүк компаниялардын 60% кызматкерлерине үйдөн иштөө мүмкүнчүлүгүн берип жатат. Бул аймактардагы жаштар үчүн чоң мүмкүнчүлүк.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon">🌱</div>
+                    <h3 data-ky="Жашыл энергетика кесиптери" data-ru="Профессии зеленой энергетики">Жашыл энергетика кесиптери</h3>
+                    <p data-ky="Экология жана кайра жаралуучу энергия боюнча инженерлер дүйнөдө эң көп маяна алган адистердин катарына кирди." data-ru="Инженеры по экологии и возобновляемой энергии вошли в число самых высокооплачиваемых специалистов в мире.">Экология жана кайра жаралуучу энергия боюнча инженерлер дүйнөдө эң көп маяна алган адистердин катарына кирди.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="professions" class="section">
+            <h2 data-ky="Актуалдуу кесиптердин каталогу" data-ru="Каталог актуальных профессий">Актуалдуу кесиптердин каталогу</h2>
+            <div class="filter-bar">
+                <select id="categoryFilter" onchange="filterProfessions()">
+                    <option value="all" data-ky="Бардык багыттар" data-ru="Все направления">Бардык багыттар</option>
+                    <option value="it" data-ky="IT жана Технологиялар" data-ru="IT и Технологии">IT жана Технологиялар</option>
+                    <option value="med" data-ky="Медицина" data-ru="Медицина">Медицина</option>
+                    <option value="build" data-ky="Курулуш жана Инженерия" data-ru="Строительство и Инженерия">Курулуш жана Инженерия</option>
+                    <option value="service" data-ky="Тейлөө жана Соода" data-ru="Сфера услуг и Торговля">Тейлөө жана Соода</option>
+                    <option value="other" data-ky="Башкалар" data-ru="Другие">Башкалар</option>
+                </select>
+            </div>
+            <div class="grid" id="profGrid"></div>
+        </section>
+
+        <section id="tempJobs" class="section">
+            <h2 data-ky="Бош жумуш орундары" data-ru="Вакансии">Бош жумуш орундары</h2>
+            <div class="grid" id="dynamicJobsGrid"></div>
+        </section>
+
+        <section id="addJob" class="section">
+            <div class="form-container card">
+                <h2 data-ky="Жаңы жумуш жарыялоо" data-ru="Разместить вакансию">Жаңы жумуш жарыялоо</h2>
+                <form onsubmit="handleCreateJob(event)">
+                    <div class="form-group">
+                        <input type="text" id="newJobTitle" required placeholder=" ">
+                        <label data-ky="Жумуштун аталышы" data-ru="Название вакансии">Жумуштун аталышы</label>
+                    </div>
+                    <div class="form-group">
+                        <select id="newJobCat">
+                            <option value="it">IT</option>
+                            <option value="med" data-ky="Медицина" data-ru="Медицина">Медицина</option>
+                            <option value="build" data-ky="Курулуш" data-ru="Строительство">Курулуш</option>
+                            <option value="service" data-ky="Тейлөө" data-ru="Услуги">Тейлөө</option>
+                            <option value="other" data-ky="Башка" data-ru="Другое">Башка</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="newJobDesc" rows="4" required placeholder=" "></textarea>
+                        <label data-ky="Кыскача маалымат жана талаптар" data-ru="Описание и требования">Кыскача маалымат жана талаптар</label>
+                    </div>
+                    <button type="submit" class="btn" data-ky="Жарыяны кошуу" data-ru="Опубликовать">Жарыяны кошуу</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="auth" class="section">
+            <div class="form-container card" id="loginFormBlock">
+                <h2 data-ky="Системага кирүү" data-ru="Вход в систему">Системага кирүү</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <input type="text" id="username" required placeholder=" ">
+                        <label data-ky="Атыңыз" data-ru="Ваше имя">Атыңыз</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" required placeholder=" ">
+                        <label data-ky="Сыр сөз" data-ru="Пароль">Сыр сөз</label>
+                    </div>
+                    <button type="submit" class="btn" data-ky="Кирүү" data-ru="Войти">Кирүү</button>
+                </form>
+            </div>
+            <div class="form-container card" id="profileBlock" style="display: none; text-align: center;">
+                <h2 data-ky="Менин профилим" data-ru="Мой профиль">Менин профилим</h2>
+                <p style="margin-bottom: 20px;"><span data-ky="Кош келиңиз," data-ru="Добро пожаловать,">Кош келиңиз,</span> <b id="displayUser"></b>!</p>
+                <button class="btn" onclick="handleLogout()" style="background: #ef4444;" data-ky="Чыгуу" data-ru="Выйти">Чыгуу</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="jobModal">
+        <div class="modal-content card animate-pop">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalJobTitle">Жумушка орношуу</h2>
+            <form onsubmit="submitApplication(event)">
+                <div class="form-group">
+                    <input type="text" id="applicantName" required placeholder=" ">
+                    <label data-ky="Толук аты-жөнүңүз" data-ru="Ваше ФИО">Толук аты-жөнүңүз</label>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="applicantPhone" required placeholder=" ">
+                    <label data-ky="Телефон номериңиз" data-ru="Номер телефона">Телефон номериңиз</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="applicantMessage" rows="3" placeholder=" "></textarea>
+                    <label data-ky="Өзүңүз жөнүндө кыскача (Резюме)" data-ru="О себе (Резюме)">Өзүңүз жөнүндө кыскача (Резюме)</label>
+                </div>
+                <button type="submit" class="btn" data-ky="Арызды жөнөтүү" data-ru="Отправить заявку">Арызды жөнөтүү</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
